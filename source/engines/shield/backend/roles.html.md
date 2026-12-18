@@ -206,9 +206,71 @@ permission level, and default path. `isolated` and `path_limited` remain hidden
 until their behavior is implemented, documented, and enforced by the
 authorization layer.
 
+## Assigning roles to users
+
+Open a user in Shield and select the **Roles** tab. Choose an available role
+and click **Add role**. The same tab lists assigned roles and offers **Remove**
+for assignments within the administrator's permission level. Turbo updates the
+roles section without resetting the other user tabs.
+
+Assignments are scoped to the authenticated account. Only active roles at or
+below the administrator's highest active permission level can be added.
+Inactive roles may still be removed within that level. Repeated additions do
+not create duplicate assignments.
+
+The endpoints are `GET /users/:user_id/roles`,
+`POST /users/:user_id/roles` (with `user_role[role_id]`), and
+`DELETE /users/:user_id/roles/:id`. The deletion ID identifies the assignment,
+not the role. Shield authorization applies separately to index, create and
+destroy; deploy these privileges to the administrative roles that need them.
+
+The Roles tab uses a compact LesliView form followed by a list of assigned
+roles with descriptions. Alpine enables **Add role** after a selection; Turbo
+refreshes only the roles frame. Inactive assignments remain visible with an
+explanation, and assignments above the administrator's level are read only.
+Removing an assignment asks for confirmation naming the role and user.
+
+## Request permissions and navigation
+
+During an authenticated Core request, Shield loads the user's effective
+controller/action privileges once. Authorization and navigation reuse that
+request-local set. Only active privileges from active roles contribute.
+The set is discarded when the request finishes, including when an exception
+occurs. Role changes and deployed permission changes are visible on the next
+request; background jobs and direct model calls do not retain this cache.
+
+Engine navigation declares the required screen privilege through Core's
+`navigation_item` helper:
+
+```erb
+<%= navigation_item(lesli_shield.users_path, "Users", "ri-user-line",
+    access: ["lesli_shield/users", :index]) %>
+```
+
+Core applies the same check to the Applications and Notifications header
+links. Personal profile and logout remain available: the profile controller
+intentionally does not require an administrative screen privilege.
+Without Shield, Core renders navigation normally. Hiding a link never
+replaces authorization in its destination controller.
+
+Deploy the updated Core helper together with engines using the `access:`
+option; older Core releases do not accept that keyword.
+
+## Login eligibility
+
+Shield checks that the user has an account, is active and not temporarily
+blocked, and has at least one active role only in `Users::SessionsController#create`.
+A failed check signs out the Devise session and rejects the login before Shield
+creates its application session or records success.
+
+Restoring an existing session does not run `UserValidatorService`. Devise retains
+its own authentication checks. Screen authorization still checks effective
+privileges separately; inactive roles do not contribute privileges. Changes to
+Shield's login eligibility alone do not invalidate an existing session.
+
 <section class="lesli-markdown-info">
     <p><a target="blank" href="https://github.com/LesliTech/LesliShield/tree/master/docs/backend/roles.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/11/18</p>
+    <p><b>Last Update: </b>2026/11/21</p>
 </section>
 
 <!-- This code was automatically generated -->

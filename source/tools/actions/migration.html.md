@@ -78,7 +78,7 @@ jobs:
   ci:
     uses: LesliTech/LesliActions/.github/workflows/lesli-ci-gem.yaml@master
     with:
-      ruby-version: "3.3.5"
+      ruby-version: "3.3"
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 ```
@@ -97,7 +97,7 @@ Before merging a migrated caller, verify:
 
 <section class="lesli-markdown-info">
     <p><a target="blank" href="../LesliBuilder/tools/LesliActions/tree/master/docs/migration.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/10/20</p>
+    <p><b>Last Update: </b>2026/11/30</p>
 </section>
 
 <!-- This code was automatically generated -->

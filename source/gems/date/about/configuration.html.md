@@ -57,80 +57,42 @@ that behavior. Native formatting exceptions are exposed as `InvalidFormat`.
 
 Output zone precedence is:
 
-1. An explicit `zone:` argument.
-2. The active Rails `Time.zone`.
-3. `Lesli.config.datetime[:time_zone]` when no Rails zone is active.
+1. An explicit `zone:` argument (an IANA name or `ActiveSupport::TimeZone`).
+2. `LesliDate.time_zone` for the current execution context.
+3. `Lesli.config.datetime[:time_zone]`.
+4. The active Rails `Time.zone`, then UTC.
 
-Core's `ApplicationLesliController` applies the authenticated user's profile zone
-with `Time.use_zone` for each request, including services and views. If the profile
-has no zone, Core uses the Lesli initializer, then the Rails application timezone.
-Login and browser detection do not set the timezone. LesliDate reads the active
-Rails zone without accessing the user or HTTP session directly.
+Core assigns the profile zone once per request:
 
 ```ruby
-Time.use_zone("Europe/Berlin") do
-    LesliDate::Formatter.new("2027-01-15 15:00:00").date_time.to_s
-    # => "15/01/2027 16:00", with the initializer above
-end
+LesliDate.time_zone = current_user.effective_timezone
+Date2.new(event.start_at).date_time.to_s
 ```
 
-`Date2` inherits the same behavior. Existing formatter instances retain the zone
-selected at construction. Outside requests, jobs and console calls use their
-active `Time.zone`; pass `zone:` when a specific output zone is required.
-This changes the previous behavior where the global Lesli setting took precedence
-over the active Rails zone.
+The context uses `ActiveSupport::CurrentAttributes`; Rails clears it around
+requests and jobs, including failures. It does not change `Time.zone`. Outside
+the Rails executor (for example, a standalone script), clear it explicitly with
+`LesliDate.time_zone = nil` when finished, or pass `zone:` to each formatter.
 
-`input_zone:` still defaults to UTC for strings without an offset. Zone names
-are validated during construction; unknown zones or no available output zone
+`current_user.effective_timezone` falls back to the Lesli initializer, then the
+Rails application timezone. Existing formatter instances retain their selected
+zone. Login does not store a timezone in the session.
+
+`input_zone:` defaults to UTC for strings without an offset. Unknown zones
 raise `LesliDate::InvalidTimeZone`. Database storage remains UTC.
 
 ## Jobs and emails
 
-Jobs and mailers do not run inside Core's HTTP controller callback. Always apply
-the recipient's `effective_time_zone` where dates are formatted. Active Job may
-carry the enqueueing context's timezone, but that can belong to a different user.
-Do not rely on it for recipient-specific output.
+Pass the recipient's zone where dates are formatted, including in queued jobs
+and mailer templates. Neither a session nor a controller callback is needed:
 
 ```ruby
-class ExportJob < ApplicationJob
-    def perform(user_id)
-        user = Lesli::User.find(user_id)
-
-        Time.use_zone(user.effective_time_zone) do
-            # Build the export here so services and Date2 use the recipient's zone.
-            ExportService.new(user).create
-        end
-    end
-end
+# Inside a job, service, or mailer template with the recipient available:
+Date2.new(event.start_at, zone: recipient.effective_timezone).date_time.to_s
 ```
 
-For emails, wrap the mailer action so template rendering uses the recipient's
-zone, including when delivery is queued:
-
-```ruby
-class ReminderMailer < ApplicationMailer
-    around_action :use_recipient_timezone
-
-    def reminder
-        @event = params[:event]
-        mail(to: params[:recipient].email, subject: "Event reminder")
-    end
-
-    private
-
-    def use_recipient_timezone(&action)
-        Time.use_zone(params[:recipient].effective_time_zone, &action)
-    end
-end
-
-ReminderMailer.with(recipient: user, event: event).reminder.deliver_later
-```
-
-These are application examples, not additional framework classes. For multiple
-recipients, format each recipient's content in their own zone. `Time.use_zone`
-restores the previous zone even if the operation raises an exception. It does
-not alter stored timestamps. Construct formatters inside the block; an existing
-formatter retains the zone it was created with.
+For multiple recipients, format each recipient's content in their own zone.
+This does not alter stored timestamps or the Rails execution timezone.
 
 ## Native Rails translations
 
@@ -175,7 +137,7 @@ a separate fallback language or translation-loading mechanism.
 
 <section class="lesli-markdown-info">
     <p><a target="blank" href="https://github.com/LesliTech/LesliDate/tree/master/docs/about/configuration.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/11/16</p>
+    <p><b>Last Update: </b>2026/11/21</p>
 </section>
 
 <!-- This code was automatically generated -->

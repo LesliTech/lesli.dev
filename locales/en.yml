@@ -1,2 +1,182 @@
 ---
 en:
+  about:
+    documentation: Documentation
+    title: What is Lesli? | Open-source framework for Ruby on Rails
+    cover:
+      key: about
+      eyebrow: About Lesli
+      title: A platform for building
+      highlight: custom software.
+      text: Lesli brings business modules and development tools together in an open-source platform built on Ruby on Rails.
+    overview:
+      title: What is Lesli?
+      intro: Use Lesli to build business applications and SaaS products. Choose the modules you need and adapt each workflow to your business rules.
+      items:
+      - title: Modular
+        text: Each Lesli module brings together the data, screens and workflows for a specific task, such as managing support requests.
+      - title: Extensible
+        text: Choose the modules you need, add your own business rules and connect to other systems through APIs.
+      - title: Open source
+        text: You can review, modify and adapt the code under the GPLv3 license.
+      - title: Built for production
+        text: Rails and Lesli conventions make it easier to test, deploy and maintain new releases.
+    comparison:
+      title: Get a head start with Lesli
+      intro: Lesli provides the application architecture. Configuring existing features reduces the initial workload and leaves more time for your business rules.
+      options:
+      - title: From scratch
+        steps:
+        - Define the project structure.
+        - Build user accounts and sign-in.
+        - Define how permissions work.
+        - Create an administration area.
+        - Build forms, tables and navigation.
+        - Implement notifications.
+        - Log system activity.
+        - Develop project-specific features.
+      - title: With Lesli
+        steps:
+        - Configure the application.
+        - Add the modules you need.
+        - Adapt permissions, screens and notifications.
+        - Build your business rules and integrations.
+    features:
+      title: Built-in features
+      intro: Modules share access controls, activity logs and search. People can work with different types of information from a single account.
+      items:
+      - title: Authentication and permissions
+        text: Users can sign in with passwords, one-time codes or sign-in links. Roles determine which actions they can perform.
+      - title: Audit trail and version history
+        text: The activity log shows who made each change. Version history lets you review and restore earlier versions.
+      - title: Files and public links
+        text: Attach files to records and share resources through links with passwords and expiration dates.
+      - title: Full-text search
+        text: Search across the application or limit results to records in the current module.
+      - title: Languages and appearance
+        text: Translations and themes let you adapt the text, formatting and appearance of each application.
+      - title: Command interface
+        text: Run commands in the application using text, chat or voice.
+    modules:
+      title: Ready-to-use business modules
+      example: A help desk can combine Support, Shield and Bell to manage requests, permissions and notifications.
+      items:
+        Shield: Manage sign-in, users, roles and permissions.
+        Admin: Update account details and general settings.
+        Audit: Review activity history and analyze traffic.
+        Bell: Send internal notifications and announcements.
+        Dashboard: Choose the metrics to track on each dashboard.
+        Calendar: Schedule events and manage participants and agendas.
+        Support: Assign support requests and track their progress.
+        Babel: Manage translations by module and language.
+        Contacts: Save and find contacts for each account.
+    tools:
+      title: Lesli development tools
+      intro: Lesli automates repetitive tasks and applies consistent conventions to the code, interfaces and tests in each module.
+      items:
+      - title: Code generators
+        text: Generate models, forms, views and initial tests from a resource definition.
+      - title: Interface components
+        text: Tables, charts, filters and navigation adapt to desktop and mobile screens.
+      - title: Design system
+        text: Manage colors, typography, icons and themes in one place. Email templates cover sign-in and invitations.
+      - title: Settings and languages
+        text: Manage application settings and translations centrally. Display dates and times in each user’s time zone.
+      - title: Automated tests
+        text: Verify application behavior and measure how much of your code the tests cover.
+      - title: Diagnostic tools
+        text: Identify installed modules and libraries and display the results as tables and messages in the terminal.
+    layers:
+      title: Ruby on Rails + Lesli
+      intro: Ruby on Rails includes the essential tools for building complete web applications. Lesli extends that foundation with business modules.
+      items:
+      - title: Custom application
+        text: Defines project workflows and integrations. In a quoting system, for example, it determines which discounts require approval.
+      - title: Lesli
+        text: Connects permissions, notifications and history across modules. Code generators and a shared design system give new features a consistent structure.
+      - title: Ruby on Rails
+        text: Handles databases, migrations, email, files, background jobs, caching, APIs and real-time communication. Includes web security features and tools for testing and deployment.
+    production:
+      title: Production with simple infrastructure
+      intro: With Lesli and Rails, a complete application can run on a single server from day one.
+      server: Start with one server
+      app: Lesli + Ruby on Rails application
+      items:
+      - title: Data
+        text: SQLite or PostgreSQL
+      - title: Background jobs
+        text: Solid Queue
+      - title: Caching
+        text: Solid Cache
+      - title: Real-time messaging
+        text: Solid Cable
+      services: Built-in services
+      details:
+      - name: Solid Queue
+        text: runs background jobs.
+      - name: Solid Cache
+        text: stores results for reuse.
+      - name: Solid Cable
+        text: delivers messages in real time.
+      deployment: Deployment with Docker and Kamal
+      description: Docker packages the application and its dependencies. Kamal automates deployment and checks that the new version responds before routing traffic to it.
+      benefits:
+      - Lower initial costs
+      - Simpler operations
+      - Easier maintenance
+      note: You can start without Redis, Kubernetes, microservices or dedicated queue servers. Traffic and availability requirements determine when to separate services.
+    examples:
+      title: What can you build with Lesli?
+      intro: Shared access controls, notifications and activity history support a wide range of workflows.
+      items:
+      - title: Customer relations (CRM)
+        text: Review contact history and assign follow-up on a sales opportunity.
+      - title: Quotes and approvals
+        text: Apply custom discount rules and notify the person who can approve an exception.
+      - title: Help desks and portals
+        text: Receive requests and let people track the status of their cases.
+      - title: Administration and operations
+        text: Coordinate field visits, attach reports and review expenses by branch.
+      - title: Project management
+        text: Assign tasks, coordinate deadlines and track progress on a dashboard.
+      - title: Marketplaces and digital products
+        text: Publish profiles, offer services and receive contact requests.
+    projects:
+      title: Projects built with Lesli
+      items:
+      - title: CRM and sales management
+        text: Stores contacts and tracks sales opportunities.
+      - title: Quoting system
+        text: Creates quotes with itemized product details.
+      - title: Talent and services marketplace
+        text: Connects people looking for work with those looking to hire.
+      - title: Help desk
+        text: Organizes support requests by assignee and status.
+      - title: Hola.gt
+        text: Public profiles with links, QR codes and visit statistics.
+      alt: Hola.gt public profile with a photo, bio and links
+    growth:
+      title: A platform that grows with you
+      intro: A foundation for building, deploying and expanding software applications.
+      items:
+      - title: Add features
+        text: Start with a help desk and add calendars, dashboards or a Lesli mobile app.
+      - title: Connect systems
+        text: Use APIs to read and update data in other applications.
+      - title: Maintain and scale
+        text: Tests help verify changes. As demand grows, you can add resources or run processes separately.
+  navigation:
+    primary: Primary navigation
+    section: Open section navigation
+    home: Lesli home
+    github: Lesli on GitHub
+    toggle: Toggle site navigation
+    framework: Framework
+    engines: Engines
+    gems: Gems
+    tools: Tools
+    notes: Notes
+    footer: Footer navigation
+    start: Get started
+    social: Lesli on social media
+    linkedin: Lesli Technologies on LinkedIn

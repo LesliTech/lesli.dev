@@ -1,0 +1,182 @@
+---
+es:
+  about:
+    documentation: Documentación
+    title: "¿Qué es Lesli? | Plataforma de código abierto para Ruby on Rails"
+    cover:
+      key: about
+      eyebrow: Acerca de Lesli
+      title: Una plataforma para construir
+      highlight: software a la medida.
+      text: Lesli reúne módulos empresariales y herramientas de desarrollo en una plataforma de código abierto basada en Ruby on Rails.
+    overview:
+      title: "¿Qué es Lesli?"
+      intro: Con Lesli puedes crear aplicaciones empresariales y productos SaaS. Elige los módulos que necesitas y adapta cada proceso a las reglas de tu negocio.
+      items:
+      - title: Modular
+        text: Cada módulo de Lesli reúne los datos, las pantallas y los procesos de una función, como la gestión de solicitudes.
+      - title: Extensible
+        text: Cada proyecto elige sus módulos, incorpora sus propias reglas y se conecta con otros sistemas mediante APIs.
+      - title: De código abierto
+        text: El código se puede revisar, modificar y adaptar conforme a la licencia GPLv3.
+      - title: Orientada a producción
+        text: Las convenciones de Rails y Lesli facilitan probar, desplegar y mantener nuevas versiones.
+    comparison:
+      title: No es necesario empezar desde cero
+      intro: Lesli ya define la arquitectura de la aplicación. Configurar funciones ya construidas reduce el trabajo inicial y deja más tiempo para las reglas propias del proyecto.
+      options:
+      - title: Desde cero
+        steps:
+        - Definir la estructura del proyecto.
+        - Implementar usuarios e inicio de sesión.
+        - Definir cómo se aplican los permisos.
+        - Crear el área de administración.
+        - Construir formularios, tablas y navegación.
+        - Implementar notificaciones.
+        - Registrar la actividad del sistema.
+        - Desarrollar las funciones específicas.
+      - title: Con Lesli
+        steps:
+        - Configurar la aplicación.
+        - Incorporar los módulos necesarios.
+        - Adaptar permisos, pantallas y avisos al proceso.
+        - Desarrollar las reglas e integraciones del proyecto.
+    features:
+      title: Funcionalidades integradas en Lesli
+      intro: Los módulos comparten la gestión de acceso, la actividad y la búsqueda. Así, una misma cuenta puede trabajar con distintos tipos de información.
+      items:
+      - title: Autenticación y permisos
+        text: El acceso puede usar contraseñas, códigos de un solo uso o enlaces de inicio de sesión. Los roles delimitan las acciones permitidas.
+      - title: Auditoría e historial
+        text: El registro de actividad identifica quién hizo cada cambio. El historial de versiones permite consultar y restaurar estados anteriores.
+      - title: Archivos y enlaces públicos
+        text: Los registros admiten archivos adjuntos. Los recursos se pueden compartir por enlace con contraseña y fecha de vencimiento.
+      - title: Búsqueda de texto completo
+        text: Una consulta puede abarcar toda la aplicación o limitarse a los registros del módulo en uso.
+      - title: Idiomas y apariencia
+        text: Las traducciones y los temas adaptan los textos, formatos y estilos de la interfaz a cada aplicación.
+      - title: Interfaz de comandos
+        text: Los comandos permiten ejecutar acciones mediante texto, chat o voz desde la aplicación.
+    modules:
+      title: Módulos empresariales listos para usar
+      example: Una mesa de ayuda puede combinar Support, Shield y Bell para gestionar solicitudes, permisos y avisos.
+      items:
+        Shield: Gestiona el acceso, los usuarios, los roles y los permisos.
+        Admin: Actualiza los datos y ajustes de cada cuenta.
+        Audit: Consulta el historial de actividad y analiza el tráfico.
+        Bell: Envía avisos y anuncios a los usuarios.
+        Dashboard: Elige los indicadores que quieres ver en cada panel.
+        Calendar: Organiza eventos, participantes y agendas.
+        Support: Asigna solicitudes de soporte y sigue su progreso.
+        Babel: Gestiona las traducciones por módulo e idioma.
+        Contacts: Guarda y busca los contactos de cada cuenta.
+    tools:
+      title: Herramientas de desarrollo de Lesli
+      intro: Lesli automatiza tareas repetitivas y mantiene las mismas convenciones en el código, las interfaces y las pruebas de cada módulo.
+      items:
+      - title: Generadores de código
+        text: Crean modelos, formularios, vistas y pruebas iniciales a partir de la definición de un recurso.
+      - title: Componentes visuales
+        text: Ofrecen tablas, gráficos, filtros y opciones de navegación que se adaptan a computadoras y dispositivos móviles.
+      - title: Sistema de diseño
+        text: Centraliza los colores, la tipografía, los iconos y los temas. Incluye plantillas para correos de acceso e invitación.
+      - title: Configuración e idiomas
+        text: Permite centralizar los ajustes de la aplicación, gestionar traducciones y mostrar fechas y horas según la zona horaria.
+      - title: Pruebas automatizadas
+        text: Comprueban el funcionamiento de la aplicación y permiten medir qué partes del código cubren las pruebas.
+      - title: Herramientas de diagnóstico
+        text: Identifican los módulos y las bibliotecas instalados y organizan los resultados en tablas y mensajes en la terminal.
+    layers:
+      title: Ruby on Rails + Lesli
+      intro: Ruby on Rails ofrece de forma nativa las herramientas esenciales para construir aplicaciones web completas. Lesli amplía esa base con módulos empresariales.
+      items:
+      - title: Aplicación a medida
+        text: Define los procesos e integraciones del proyecto. En una cotización, por ejemplo, determina qué descuentos requieren aprobación.
+      - title: Lesli
+        text: Integra permisos, avisos e historial entre módulos. Sus generadores y su sistema de diseño dan una estructura común a las nuevas funciones.
+      - title: Ruby on Rails
+        text: Gestiona bases de datos y migraciones, correo, archivos, tareas en segundo plano, caché, APIs y comunicación en tiempo real. Incluye protecciones web y herramientas de prueba y despliegue.
+    production:
+      title: Producción sin infraestructura compleja
+      intro: Con Lesli y Rails, una aplicación completa puede empezar en un solo servidor.
+      server: Un servidor inicial
+      app: Aplicación Lesli + Ruby on Rails
+      items:
+      - title: Datos
+        text: SQLite o PostgreSQL
+      - title: Tareas en segundo plano
+        text: Solid Queue
+      - title: Caché
+        text: Solid Cache
+      - title: Tiempo real
+        text: Solid Cable
+      services: Servicios integrados
+      details:
+      - name: Solid Queue
+        text: ejecuta tareas en segundo plano.
+      - name: Solid Cache
+        text: almacena resultados en caché.
+      - name: Solid Cable
+        text: distribuye mensajes en tiempo real.
+      deployment: Despliegues con Docker y Kamal
+      description: Docker empaqueta la aplicación y sus dependencias. Kamal automatiza el despliegue y verifica que la nueva versión responda antes de enviarle tráfico.
+      benefits:
+      - Menores costos iniciales
+      - Menor complejidad operativa
+      - Facilidad de mantenimiento
+      note: Esta configuración permite empezar sin Redis, Kubernetes, microservicios ni servidores de colas independientes. La carga y los requisitos de disponibilidad determinan cuándo separar servicios.
+    examples:
+      title: "¿Qué se puede construir con Lesli?"
+      intro: Las mismas funciones de acceso, avisos e historial permiten desarrollar aplicaciones con procesos distintos.
+      items:
+      - title: Gestión de relaciones (CRM)
+        text: Consultar el historial de contactos y asignar el seguimiento de una oportunidad.
+      - title: Cotizaciones y aprobaciones
+        text: Aplicar reglas de descuento propias y avisar a quien debe aprobar una excepción.
+      - title: Mesas de ayuda y portales
+        text: Recibir solicitudes y permitir que cada persona consulte el estado de sus casos.
+      - title: Administración y operaciones
+        text: Coordinar visitas de campo, adjuntar informes y revisar gastos por sucursal.
+      - title: Gestión de proyectos
+        text: Asignar tareas, coordinar fechas de entrega y consultar avances en un panel.
+      - title: Marketplaces y productos digitales
+        text: Publicar perfiles, ofrecer servicios y recibir solicitudes de contacto.
+    projects:
+      title: Proyectos construidos con Lesli
+      items:
+      - title: CRM y gestión comercial
+        text: Registro de contactos y seguimiento de oportunidades.
+      - title: Sistema de cotizaciones
+        text: Preparación de cotizaciones con el detalle de productos.
+      - title: Marketplace de talento y servicios
+        text: Conecta a quienes buscan trabajo con quienes necesitan contratar.
+      - title: Mesa de ayuda
+        text: Organiza las solicitudes de soporte por responsable y estado.
+      - title: Hola.gt
+        text: Perfiles públicos con enlaces, código QR y estadísticas de visitas.
+      alt: Perfil público de Hola.gt con fotografía, descripción y enlaces
+    growth:
+      title: Una plataforma que evoluciona
+      intro: Una base tecnológica para desarrollar, desplegar y evolucionar aplicaciones de software.
+      items:
+      - title: Ampliar funciones
+        text: Una aplicación puede empezar con una mesa de ayuda y sumar calendarios, paneles o una aplicación móvil de Lesli.
+      - title: Conectar sistemas
+        text: Las integraciones mediante API permiten consultar y actualizar datos en otras aplicaciones.
+      - title: Mantener y crecer
+        text: Las pruebas ayudan a validar cambios. Cuando aumenta la carga, se pueden ampliar recursos o separar procesos.
+  navigation:
+    primary: Navegación principal
+    section: Abrir navegación de la sección
+    home: Inicio de Lesli
+    github: Lesli en GitHub
+    toggle: Mostrar u ocultar navegación
+    framework: Framework
+    engines: Módulos
+    gems: Gemas
+    tools: Herramientas
+    notes: Notas
+    footer: Navegación del pie de página
+    start: Primeros pasos
+    social: Lesli en redes sociales
+    linkedin: Lesli Technologies en LinkedIn

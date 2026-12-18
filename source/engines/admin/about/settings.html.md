@@ -99,9 +99,31 @@ cd gems/LesliAssets
 make build.tailwind
 ```
 
+## Account header logo
+
+Open **Admin → Account → General** (`/admin/account` with the default mount) to
+upload an account logo. The form accepts JPEG, PNG and WebP up to 5 MB. It previews
+the selected image and saves it together with the account attributes through
+`AccountService#update`. Existing account authorization applies.
+
+The logo belongs to the Core account through `has_one_attached :logo`; no
+additional image table or engine-specific attachment record is needed. The host
+application must provide the Active Storage tables and a configured storage
+service. LesliBuilder already supplies both and uses local disk in development.
+
+Every engine using the Core application header displays that account's logo.
+Without an uploaded logo, the header falls back to the existing asset, including
+any host asset override. Select **Remove logo and restore the default** and save
+to restore it. A successful Turbo update reloads the account page so the header
+also reflects the saved image. Invalid updates preserve the stored logo.
+
+The shared upload field lives in LesliView; file format and size checks are
+implemented by `Lesli::ImageAttachable` in Core. Logos are displayed at a bounded
+size while preserving their aspect ratio, without requiring an image processor.
+
 <section class="lesli-markdown-info">
     <p><a target="blank" href="https://github.com/LesliTech/LesliAdmin/tree/master/docs/about/settings.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/11/18</p>
+    <p><b>Last Update: </b>2026/11/24</p>
 </section>
 
 <!-- This code was automatically generated -->

@@ -1,0 +1,3 @@
+/* tailwindcss -i presentacion/tailwind.css -o presentacion/estilos.css --minify */
+@import "tailwindcss/utilities" source(none);
+@source "../source/presentacion.html.erb";

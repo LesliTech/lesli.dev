@@ -40,7 +40,7 @@ jobs:
   integration:
     uses: LesliTech/LesliActions/.github/workflows/lesli-test-integration.yaml@master
     with:
-      ruby-version: "3.3.5"
+      ruby-version: "3.3"
       module-directory: "engines"
       builder-ref: "master"
       lesli-ref: "master"
@@ -51,7 +51,7 @@ jobs:
 
 | Input | Default | Purpose |
 |---|---:|---|
-| `ruby-version` | `3.3.5` | Ruby used by the host. |
+| `ruby-version` | `3.3` | Ruby used by the host. |
 | `module-directory` | `engines` | Caller destination: `engines` or `gems`. |
 | `builder-ref` | `master` | LesliBuilder host branch, tag, or commit. |
 | `lesli-ref` | `master` | Lesli core branch, tag, or commit. |
@@ -80,7 +80,7 @@ jobs:
   integration-new:
     uses: LesliTech/LesliActions/.github/workflows/lesli-test-integration-new.yaml@master
     with:
-      ruby-version: "3.3.5"
+      ruby-version: "3.3"
       rails-version: "8.1.4"
       module-directory: "engines"
       lesli-ref: "master"
@@ -91,7 +91,7 @@ jobs:
 
 | Input | Default | Purpose |
 |---|---:|---|
-| `ruby-version` | `3.3.5` | Ruby used to generate and test the host. |
+| `ruby-version` | `3.3` | Ruby used to generate and test the host. |
 | `rails-version` | `8.1.4` | Exact Rails version installed for generation. |
 | `module-directory` | `engines` | Caller destination: `engines` or `gems`. |
 | `lesli-ref` | `master` | Lesli core branch, tag, or commit. |
@@ -114,7 +114,7 @@ run, so pull requests are tested without guessing a branch name.
 
 <section class="lesli-markdown-info">
     <p><a target="blank" href="../LesliBuilder/tools/LesliActions/tree/master/docs/integration-tests.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/10/20</p>
+    <p><b>Last Update: </b>2026/11/30</p>
 </section>
 
 <!-- This code was automatically generated -->

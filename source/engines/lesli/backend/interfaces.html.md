@@ -7,8 +7,7 @@
 | `Lesli::RequesterInterface` | Locale selection and normalized query parameters |
 | `Lesli::ResponderInterface` | Pagination, HTML, JSON, Turbo Stream, errors, and notifications |
 | `Lesli::CustomizationInterface` | Hook for account-specific interface customization |
-| `LesliShield::AuthenticationInterface` | Authentication when LesliShield is installed |
-| `LesliShield::AuthorizationInterface` | Authorization when LesliShield is installed |
+| `LesliShield::SecurityInterface` | Authentication, authorization, and request-scoped privileges when LesliShield is installed |
 | `LesliAudit::LoggerInterface` | Request logging when LesliAudit is installed |
 
 Applications normally receive these interfaces by inheriting from `Lesli::ApplicationLesliController`; they do not need to include them individually.
@@ -194,7 +193,7 @@ The customization interface currently provides the `set_customizer` lifecycle ho
 
 <section class="lesli-markdown-info">
     <p><a target="blank" href="https://github.com/LesliTech/Lesli/tree/master/docs/backend/interfaces.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/11/11</p>
+    <p><b>Last Update: </b>2026/11/21</p>
 </section>
 
 <!-- This code was automatically generated -->

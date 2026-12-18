@@ -50,9 +50,9 @@ range checks. Patterns apply to string inputs; temporal objects are used directl
 ## UTC input and active output zone
 
 Lesli stores database timestamps in UTC. Output uses an explicit `zone:`, then
-the active Rails `Time.zone`, then `Lesli.config.datetime[:time_zone]` if no Rails
-zone is active. Core sets the active zone from the profile or application default.
-Normal Lesli calls need no zone options:
+`LesliDate.time_zone`, the global Lesli setting, Rails' active zone, and UTC.
+Core assigns the profile zone to `LesliDate.time_zone` once per request.
+Without an explicit or contextual zone, formatting uses the application defaults:
 
 ```ruby
 # With America/Guatemala and output format %d/%m/%Y %H:%M:
@@ -103,7 +103,7 @@ end
 
 <section class="lesli-markdown-info">
     <p><a target="blank" href="https://github.com/LesliTech/LesliDate/tree/master/docs/api/parsing.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/11/16</p>
+    <p><b>Last Update: </b>2026/11/21</p>
 </section>
 
 <!-- This code was automatically generated -->

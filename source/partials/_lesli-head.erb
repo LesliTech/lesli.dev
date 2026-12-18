@@ -1,7 +1,7 @@
 <%
 site_url = config.site_url.to_s.chomp('/')
-site_title = auto_title(current_page)
-site_description = auto_description(current_page)
+site_title = defined?(title) ? title : auto_title(current_page)
+site_description = defined?(description) ? description : auto_description(current_page)
 %>
 
 <meta charset="utf-8">
@@ -29,4 +29,4 @@ site_description = auto_description(current_page)
 <meta name="twitter:description" content="<%= site_description %>">
 <meta name="twitter:image" content="<%= current_page.data.image || image_path("/images/engines/lesli/screenshot.png") %>">
 
-<%= stylesheet_link_tag(lesli_stylesheet_for(current_page)) %>
+<%= stylesheet_link_tag(defined?(stylesheet) ? stylesheet : lesli_stylesheet_for(current_page)) %>

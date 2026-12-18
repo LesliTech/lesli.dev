@@ -36,7 +36,7 @@ jobs:
   ci:
     uses: LesliTech/LesliActions/.github/workflows/lesli-ci-app.yaml@master
     with:
-      ruby-version: "3.3.5"
+      ruby-version: "3.3"
       run-security: true
       run-system-tests: false
     secrets:
@@ -50,7 +50,7 @@ Remove or change them to match that repository's release policy.
 
 | Input | Type | Default | Purpose |
 |---|---|---:|---|
-| `ruby-version` | string | `3.3.5` | Ruby used to install and test the application. |
+| `ruby-version` | string | `3.3` | Ruby used to install and test the application. |
 | `run-security` | boolean | `true` | Run Brakeman before application tests. |
 | `run-system-tests` | boolean | `false` | Run `bin/rails test:system` after regular tests pass. |
 
@@ -89,7 +89,7 @@ SimpleCov result merging so the final XML contains both suites.
 
 <section class="lesli-markdown-info">
     <p><a target="blank" href="../LesliBuilder/tools/LesliActions/tree/master/docs/rails-apps.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/10/20</p>
+    <p><b>Last Update: </b>2026/11/30</p>
 </section>
 
 <!-- This code was automatically generated -->

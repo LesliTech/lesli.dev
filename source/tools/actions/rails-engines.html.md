@@ -37,7 +37,7 @@ jobs:
   ci:
     uses: LesliTech/LesliActions/.github/workflows/lesli-ci-engine.yaml@master
     with:
-      ruby-version: "3.3.5"
+      ruby-version: "3.3"
       module-directory: "engines"
       security-path: "test/dummy"
       run-security: true
@@ -67,7 +67,7 @@ jobs:
   ci:
     uses: LesliTech/LesliActions/.github/workflows/lesli-ci-engine.yaml@master
     with:
-      ruby-version: "3.3.5"
+      ruby-version: "3.3"
       module-directory: "gems"
       run-security: false
       run-integration: true
@@ -84,7 +84,7 @@ build, or requested integration stages.
 
 | Input | Type | Default | Purpose |
 |---|---|---:|---|
-| `ruby-version` | string | `3.3.5` | Ruby used by every stage. |
+| `ruby-version` | string | `3.3` | Ruby used by every stage. |
 | `rails-version` | string | `8.1.4` | Rails used by the generated-host integration. |
 | `module-directory` | string | `engines` | Install the caller under `engines` or `gems`. |
 | `security-path` | string | `.` | Rails application path scanned by Brakeman. |
@@ -128,7 +128,7 @@ implicitly.
 
 <section class="lesli-markdown-info">
     <p><a target="blank" href="../LesliBuilder/tools/LesliActions/tree/master/docs/rails-engines.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/10/20</p>
+    <p><b>Last Update: </b>2026/11/30</p>
 </section>
 
 <!-- This code was automatically generated -->

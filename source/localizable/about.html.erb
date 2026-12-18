@@ -1,0 +1,153 @@
+---
+layout: website
+---
+<% about = t("about") %>
+<% content_for :head do %>
+  <%= partial("partials/lesli-head", locals: { title: about[:title], description: about[:cover][:text], stylesheet: "about" }) %>
+  <link rel="alternate" hreflang="en" href="<%= config.site_url %>/about">
+  <link rel="alternate" hreflang="es" href="<%= config.site_url %>/es/about">
+<% end %>
+
+<%= partial("components/catalog-hero", locals: { catalog: about[:cover] }) %>
+
+<main class="presentation">
+  <section class="portada flex flex-col items-center justify-center text-center">
+    <%= image_tag "brand/lesli.svg", class: "marca", alt: "Lesli" %>
+    <p class="subtitulo"><%= about[:cover][:title] %> <%= about[:cover][:highlight] %></p>
+    <p class="intro"><%= about[:cover][:text] %></p>
+  </section>
+
+  <section class="pregunta grid items-center">
+    <div>
+      <h2><%= about[:overview][:title] %></h2>
+      <p class="intro"><%= about[:overview][:intro] %></p>
+    </div>
+    <dl class="lista">
+      <%= partial("partials/about-items", locals: { items: about[:overview][:items] }) %>
+    </dl>
+  </section>
+
+  <section class="flex flex-col justify-center clara">
+    <h2><%= about[:comparison][:title] %></h2>
+    <p class="intro"><%= about[:comparison][:intro] %></p>
+    <div class="comparacion grid">
+      <% about[:comparison][:options].each do |option| %>
+        <div>
+          <h3><%= option[:title] %></h3>
+          <ol>
+            <% option[:steps].each do |step| %>
+              <li><%= step %></li>
+            <% end %>
+          </ol>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="flex flex-col justify-center">
+    <h2><%= about[:features][:title] %></h2>
+    <p class="intro"><%= about[:features][:intro] %></p>
+    <dl class="grid pares recursos">
+      <%= partial("partials/about-items", locals: { items: about[:features][:items] }) %>
+    </dl>
+  </section>
+
+  <section class="flex flex-col justify-center">
+    <h2><%= about[:modules][:title] %></h2>
+    <div class="grid pares modulos">
+      <% about[:modules][:items].each do |name, description| %>
+        <% slug = name.to_s.downcase %>
+        <div class="flex items-start">
+          <%= image_tag "engines/#{slug}/#{slug}-logo.svg", alt: "" %>
+          <div>
+            <h3><a href="/engines/<%= slug %>/">Lesli <%= name %></a></h3>
+            <p><%= description %></p>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <p class="nota"><%= about[:modules][:example] %></p>
+  </section>
+
+  <section class="flex flex-col justify-center">
+    <h2><%= about[:tools][:title] %></h2>
+    <p class="intro"><%= about[:tools][:intro] %></p>
+    <dl class="grid pares recursos">
+      <%= partial("partials/about-items", locals: { items: about[:tools][:items] }) %>
+    </dl>
+  </section>
+
+  <section class="flex flex-col justify-center oscura">
+    <h2><%= about[:layers][:title] %></h2>
+    <p class="intro"><%= about[:layers][:intro] %></p>
+    <dl class="capas">
+      <%= partial("partials/about-items", locals: { items: about[:layers][:items] }) %>
+    </dl>
+  </section>
+
+  <% production = about[:production] %>
+  <section class="flex flex-col justify-center">
+    <h2><%= production[:title] %></h2>
+    <p class="intro"><%= production[:intro] %></p>
+    <div class="infraestructura grid items-center">
+      <div class="servidor">
+        <h3><%= production[:server] %></h3>
+        <p class="aplicacion"><%= production[:app] %></p>
+        <dl>
+          <%= partial("partials/about-items", locals: { items: production[:items] }) %>
+        </dl>
+      </div>
+      <div class="operacion">
+        <div>
+          <h3><%= production[:services] %></h3>
+          <% production[:details].each do |service| %>
+            <p><strong><%= service[:name] %></strong> <%= service[:text] %></p>
+          <% end %>
+        </div>
+        <div>
+          <h3><%= production[:deployment] %></h3>
+          <p><%= production[:description] %></p>
+        </div>
+      </div>
+    </div>
+    <div class="beneficios grid text-center">
+      <% production[:benefits].each do |benefit| %>
+        <strong><%= benefit %></strong>
+      <% end %>
+    </div>
+    <p class="alcance"><%= production[:note] %></p>
+  </section>
+
+  <section class="flex flex-col justify-center">
+    <h2><%= about[:examples][:title] %></h2>
+    <p class="intro"><%= about[:examples][:intro] %></p>
+    <dl class="grid pares">
+      <%= partial("partials/about-items", locals: { items: about[:examples][:items] }) %>
+    </dl>
+  </section>
+
+  <section class="experiencia grid items-center">
+    <div>
+      <h2><%= about[:projects][:title] %></h2>
+      <dl class="lista">
+        <%= partial("partials/about-items", locals: { items: about[:projects][:items] }) %>
+      </dl>
+    </div>
+    <div class="captura">
+      <%= image_tag "perfil-hola.png", alt: about[:projects][:alt] %>
+    </div>
+  </section>
+
+  <section class="cierre flex flex-col justify-center clara">
+    <h2><%= about[:growth][:title] %></h2>
+    <p class="intro"><%= about[:growth][:intro] %></p>
+    <dl class="lista evolucion">
+      <%= partial("partials/about-items", locals: { items: about[:growth][:items] }) %>
+    </dl>
+    <footer class="flex flex-wrap items-center">
+      <a href="https://www.lesli.dev/">www.lesli.dev</a>
+      <a href="https://demo.lesli.dev/">demo.lesli.dev</a>
+      <a href="/engines/lesli/start/"><%= about[:documentation] %></a>
+    </footer>
+  </section>
+</main>

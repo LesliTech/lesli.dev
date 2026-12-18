@@ -33,7 +33,7 @@ jobs:
   security:
     uses: LesliTech/LesliActions/.github/workflows/lesli-test-security.yaml@master
     with:
-      ruby-version: "3.3.5"
+      ruby-version: "3.3"
       rails-path: "test/dummy"
 ```
 
@@ -41,7 +41,7 @@ jobs:
 
 | Input | Default | Purpose |
 |---|---:|---|
-| `ruby-version` | `3.3.5` | Ruby used to install dependencies and run Brakeman. |
+| `ruby-version` | `3.3` | Ruby used to install dependencies and run Brakeman. |
 | `rails-path` | `.` | Rails application directory scanned by Brakeman. |
 
 Common values are:
@@ -80,7 +80,7 @@ tokens belong to the consuming repository.
 
 <section class="lesli-markdown-info">
     <p><a target="blank" href="../LesliBuilder/tools/LesliActions/tree/master/docs/security.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/10/20</p>
+    <p><b>Last Update: </b>2026/11/30</p>
 </section>
 
 <!-- This code was automatically generated -->

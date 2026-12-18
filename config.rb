@@ -9,7 +9,6 @@ set :trailing_slash, false
 
 # Layouts
 page "/", layout: "website"
-page "/about.html", layout: "website"
 page "/gems/*", layout: "documentation"
 page "/tools/*", layout: "documentation"
 page "/engines/*", layout: "documentation"

@@ -113,7 +113,13 @@ bin/rails lesli:db:prepare
 bin/rails lesli:status
 ```
 
-Use `bin/rails lesli:db:build` when the environment also needs the engine and host application seed data. It prepares, seeds, and configures the database without dropping existing data.
+`bin/rails lesli:db:prepare` loads engine seeds before host seeds when Rails initializes a database. To explicitly reapply seed data to an existing database, use `bin/rails lesli:db:seed`.
+
+The original roles migration requires an account and a name, and enforces
+case-insensitive name uniqueness within each account for non-deleted roles.
+Soft-deleted roles free their names; disabled roles still reserve them.
+Existing development databases must be rebuilt to apply these pre-production
+constraints from the original migration.
 
 > [!WARNING]
 > `bin/rails lesli:db:rebuild` drops the database, rebuilds it from the migrations currently provided by the host and installed engines, regenerates the schema, loads seeds, configures Lesli accounts, and prints the system status. It runs only in the Rails development and test environments; use it only when you intentionally want to replace disposable data.
@@ -226,7 +232,7 @@ The complete license text is available in the [license file](./license).
 
 <section class="lesli-markdown-info">
     <p><a target="blank" href="https://github.com/LesliTech/Lesli/readme.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/10/24</p>
+    <p><b>Last Update: </b>2026/11/30</p>
 </section>
 
 <!-- This code was automatically generated -->

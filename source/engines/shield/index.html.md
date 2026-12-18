@@ -129,6 +129,15 @@ bin/rails lesli:db:prepare
 bin/rails server
 ```
 
+### User-role assignment integrity
+
+The original migration `0801110110` requires a user and role for every assignment and adds a
+unique index for active `(user_id, role_id)` pairs. Soft-deleted assignments remain
+as history, and the same role can be assigned again after removal.
+
+This pre-production schema change applies when creating the table from migrations.
+Existing development databases must be rebuilt to pick up the constraints.
+
 ### Tests
 
 From a complete Lesli development workspace, run the engine test suite from the LesliShield directory:
@@ -202,7 +211,7 @@ The complete license text is available in the [license file](./license).
 
 <section class="lesli-markdown-info">
     <p><a target="blank" href="https://github.com/LesliTech/LesliShield/readme.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/11/16</p>
+    <p><b>Last Update: </b>2026/11/30</p>
 </section>
 
 <!-- This code was automatically generated -->

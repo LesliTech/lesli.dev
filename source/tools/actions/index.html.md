@@ -22,15 +22,21 @@ checks are enabled.
 - [Rails applications](rails-apps.md)
 - [Rails engines and Rails gems](rails-engines.md)
 - [Standalone Ruby gems](ruby-gems.md)
+- [Manual gem publication](gem-publication.md)
 - [Integration tests](integration-tests.md)
 - [Security scans](security.md)
 - [Migration from historical workflows](migration.md)
 
 ## Common contract
 
-All project types use Ruby `3.3.5` by default and install dependencies through
+All project types use Ruby `3.3` by default and install dependencies through
 Bundler. The caller may select another Ruby version with the `ruby-version`
 input.
+
+Use the quoted value `"3.3"` to select the latest available Ruby 3.3 patch on
+`ubuntu-latest`. New runner images do not provide every older patch release;
+pinning CI to `3.3.5`, for example, fails on Ubuntu 26.04 before tests start.
+This CI setting does not change local `.ruby-version` files or Docker images.
 
 Projects tested by `lesli-ci-engine.yaml` or `lesli-ci-gem.yaml` must provide:
 
@@ -96,7 +102,7 @@ GitHub checks out the exact commit that triggered the caller workflow.
 
 <section class="lesli-markdown-info">
     <p><a target="blank" href="../LesliBuilder/tools/LesliActions/tree/master/docs/index.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/10/20</p>
+    <p><b>Last Update: </b>2026/11/30</p>
 </section>
 
 <!-- This code was automatically generated -->

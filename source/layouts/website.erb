@@ -1,7 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="<%= I18n.locale %>">
     <head>
-        <%= partial("partials/lesli-head") %>
+        <% if content_for?(:head) %>
+            <%= yield_content :head %>
+        <% else %>
+            <%= partial("partials/lesli-head") %>
+        <% end %>
         <%= partial("partials/lesli-json-ld") %>
     </head>
     <body>

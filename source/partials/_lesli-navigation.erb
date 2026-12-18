@@ -1,7 +1,7 @@
 
 <% has_logo = logo %>
 <% active_section = defined?(active) ? active.to_s : nil %>
-<% navigation_links = [{ key: "framework", href: "/lesli/", text: "Framework" }, { key: "engines", href: "/engines/", text: "Engines" }, { key: "gems", href: "/gems/", text: "Gems" }, { key: "tools", href: "/tools/", text: "Tools" }, { key: "notes", href: "/notes/", text: "Notes" }] %>
+<% navigation_links = [{ key: "framework", href: "/lesli/", text: t('navigation.framework') }, { key: "engines", href: "/engines/", text: t('navigation.engines') }, { key: "gems", href: "/gems/", text: t('navigation.gems') }, { key: "tools", href: "/tools/", text: t('navigation.tools') }, { key: "notes", href: "/notes/", text: t('navigation.notes') }] %>
 <%
 unless active_section
     page_path = current_page.path
@@ -42,14 +42,14 @@ end
         }
     </script>
 <% end %>
-<nav class="lesli-partial-navigation container lesli-partial-navigation--<%= has_logo ? "website" : "documentation" %>" aria-label="Primary navigation">
+<nav class="lesli-partial-navigation container lesli-partial-navigation--<%= has_logo ? "website" : "documentation" %>" aria-label="<%= t('navigation.primary') %>">
     <% unless has_logo %>
-        <button class="lesli-partial-aside-open" type="button" aria-label="Open section navigation" aria-controls="lesli-partial-aside" aria-expanded="false" onclick="openAside(this)">
+        <button class="lesli-partial-aside-open" type="button" aria-label="<%= t('navigation.section') %>" aria-controls="lesli-partial-aside" aria-expanded="false" onclick="openAside(this)">
             <span class="ri-list-unordered" aria-hidden="true"></span>
         </button>
     <% end %>
 
-    <a class="lesli-partial-navigation-logo" href="/" aria-label="Lesli home">
+    <a class="lesli-partial-navigation-logo" href="/" aria-label="<%= t('navigation.home') %>">
         <%= image_tag "brand/lesli.svg", alt: "" %>
     </a>
 
@@ -62,13 +62,13 @@ end
     </ul>
 
     <% if has_logo %>
-        <a class="lesli-partial-navigation-github" href="https://github.com/LesliTech/Lesli" target="_blank" rel="noopener noreferrer" aria-label="Lesli on GitHub">
+        <a class="lesli-partial-navigation-github" href="https://github.com/LesliTech/Lesli" target="_blank" rel="noopener noreferrer" aria-label="<%= t('navigation.github') %>">
             <span class="ri-github-fill" aria-hidden="true"></span>
         </a>
     <% end %>
 
     <details class="lesli-partial-navigation-mobile">
-        <summary aria-label="Toggle site navigation">
+        <summary aria-label="<%= t('navigation.toggle') %>">
             <span class="ri-menu-3-line" aria-hidden="true"></span>
         </summary>
         <ul>

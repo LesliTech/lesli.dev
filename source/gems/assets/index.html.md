@@ -79,6 +79,20 @@ Then use Rails asset and rendering helpers to include the resources required by 
 
 ## Usage
 
+### Shared JavaScript
+
+Core loads the shared application bundle in the layout's head with `defer`
+and `data-turbo-track="reload"`. It provides Turbo, Lexxy, and a single global
+Alpine instance for reactive components. Engines reuse `window.Alpine` and
+must not start it again during Turbo navigation.
+
+JavaScript bundles compile with esbuild's `--format=iife` to isolate internal
+variables between the application and calendar scripts, including minified
+builds. Explicit `window` APIs remain globally available.
+
+See [global JavaScript usage](./docs/about/installation.md#global-javascript-and-alpine)
+and [JavaScript compilation](./docs/about/development.md#javascript-compilation).
+
 ### Use a packaged image
 
 Assets are exposed under the `lesli_assets` logical namespace:
@@ -174,6 +188,16 @@ bundle exec rake test
 make test.mails
 ```
 
+Run the JavaScript browser regression tests separately:
+
+```shell
+npx playwright install chromium
+make test.js
+```
+
+These tests compile isolated production bundles and run in Chromium without
+a Rails server or database. See the [test workflow](./docs/about/development.md#javascript-regression-tests).
+
 Run the Ruby suite with Rake, not `rails test`: this gem's standalone test
 bundle does not include the Rails test runner.
 
@@ -240,7 +264,7 @@ The complete license text is available in the [license file](./license).
 
 <section class="lesli-markdown-info">
     <p><a target="blank" href="https://github.com/LesliTech/LesliAssets/readme.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/11/16</p>
+    <p><b>Last Update: </b>2026/11/19</p>
 </section>
 
 <!-- This code was automatically generated -->

@@ -25,7 +25,10 @@ The `rails_app` resource namespace is registered as the `main_app` module on the
 bin/rails lesli_babel:import
 ```
 
-The task discovers each installed engine's `config/locales/translations.*.yml` files and imports them through `LesliBabel::TranslationImportService`. The host application uses the `rails_app` platform, Lesli core uses `lesli_core`, and all other engines use `lesli_engine`. It creates missing records and completes only locale columns that are empty in the database.
+The task discovers installed engines and gems through `LesliSystem.engines` and `LesliSystem.gems`, then imports their `config/locales/translations.*.yml` files through `LesliBabel::TranslationImportService`. The host application uses the `rails_app` platform, Lesli core uses `lesli_core`, other engines use `lesli_engine`, and gems use `lesli_gem`. It creates missing records and completes only locale columns that are empty in the database. Gem module codes retain underscores, such as `lesli_assets`.
+
+Files are read from the package actually loaded by Bundler. Changes in a local
+checkout are not imported when the application uses a published gem instead.
 
 Invalid branches are reported with Termline while valid translations continue importing. After all files have been processed, the task exits with an error when any entries were rejected. YAML parser, filesystem, and database errors still stop the task immediately.
 
@@ -96,7 +99,7 @@ The repository currently exposes `lesli_babel:clean`, but it is not a supported 
 
 <section class="lesli-markdown-info">
     <p><a target="blank" href="https://github.com/LesliTech/LesliBabel/tree/master/docs/about/tasks.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/11/13</p>
+    <p><b>Last Update: </b>2026/11/23</p>
 </section>
 
 <!-- This code was automatically generated -->

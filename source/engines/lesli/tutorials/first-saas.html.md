@@ -94,7 +94,7 @@ Prepare the schema through Lesli:
 bin/rails lesli:db:prepare
 ```
 
-This invokes Rails `db:prepare`, rebuilds Lesli's resource index, initializes installed Engines for existing accounts, runs supported Engine setup tasks, and prints the framework status. It does not load seed data.
+This invokes Rails `db:prepare`, rebuilds Lesli's resource index, initializes installed Engines for existing accounts, runs supported Engine setup tasks, and prints the framework status. When Rails initializes a database and requests seeds, Lesli loads engine seeds before host seeds. Existing databases are not reseeded.
 
 ## 4. Implement Business Logic
 
@@ -604,7 +604,7 @@ When this domain needs independent ownership, releases, routes, and migrations, 
 
 <section class="lesli-markdown-info">
     <p><a target="blank" href="https://github.com/LesliTech/Lesli/tree/master/docs/tutorials/first-saas.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/10/29</p>
+    <p><b>Last Update: </b>2026/11/21</p>
 </section>
 
 <!-- This code was automatically generated -->

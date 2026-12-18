@@ -27,6 +27,69 @@ Tailwind CSS is the only stylesheet pipeline. Production targets use the `prod.*
 
 `make build.icons` uses the repository-local `node_modules/.bin/svgo`. If it reports that SVGO is missing, run `npm ci` from the LesliAssets directory before rebuilding.
 
+## JavaScript compilation
+
+`lib/make/js.mk` bundles two entrypoints with esbuild:
+
+- `source/js/application.js`: shared dependencies and Alpine initialization.
+- `source/js/calendar.js`: the calendar custom element and FullCalendar integration.
+
+Both use `--bundle --format=iife`. An IIFE (Immediately Invoked Function
+Expression) wraps each bundle in its own function scope. Rails loads these
+files as deferred classic scripts, so this wrapper prevents their internal
+variables from colliding, including names shortened during minification.
+Do not use `--format=esm` with the current classic script tags: module output
+does not provide module isolation when loaded as a classic script.
+
+The globals explicitly assigned to `window` in `application.js` remain
+available outside the wrapper. Engines reuse those globals instead of bundling
+another copy of Alpine or Turbo.
+
+Run these commands from the LesliAssets directory:
+
+```shell
+make build.js
+make watch.js
+make prod.js
+```
+
+`build.js` and `watch.js` include source maps. `prod.js` enables minification,
+tree shaking, and the production environment. All three use IIFE isolation
+and write to `app/assets/javascripts/lesli_assets`.
+
+After changing the shared bundle, verify both a full page load and Turbo
+navigation with Calendar loaded. Open an event panel to confirm that Alpine
+and the independently compiled calendar bundle work together.
+
+`LesliChart` releases its Chart.js instances before Turbo caches or replaces
+the page. A single DOM observer also releases detached chart canvases when a
+Frame or Stream removes their content. Moving a canvas within the document
+keeps its instance alive; charts created outside LesliChart are not affected.
+
+### JavaScript regression tests
+
+Install the development dependencies and Playwright's Chromium once:
+
+```shell
+npm ci
+npx playwright install chromium
+make test.js
+```
+
+The browser tests in `test/javascript` compile both entrypoints through
+`make prod.js` into a temporary directory. They load the minified bundles as
+classic scripts, matching the Rails layout, and serve fixture responses through
+Playwright. No Rails server, database, or changes to shipped assets are needed.
+
+Coverage includes chart replacement, bubbling `markerClick` events, cleanup
+after Frame and Stream updates, canvas moves, and repeated Turbo navigation.
+The bundle integration tests verify that FullCalendar opens an Alpine panel
+both on initial load and when Calendar is loaded after the shared bundle.
+JavaScript page errors fail the tests. GitHub Actions runs this suite in Chromium.
+
+These tests are separate from the Ruby/Minitest suite. Failed runs retain
+Playwright traces under `test-results`, which is ignored by Git.
+
 ## Shared theme
 
 `source/tailwind/application.css` and `public.css` emit the complete Tailwind
@@ -108,7 +171,7 @@ bundle exec rake
 
 <section class="lesli-markdown-info">
     <p><a target="blank" href="https://github.com/LesliTech/LesliAssets/tree/master/docs/about/development.md"><i class="ri-external-link-fill"></i>&nbsp;Edit this page</a><p/>
-    <p><b>Last Update: </b>2026/11/18</p>
+    <p><b>Last Update: </b>2026/11/19</p>
 </section>
 
 <!-- This code was automatically generated -->

@@ -6,31 +6,31 @@
 <footer class="lesli-footer lesli-footer--<%= footer_variant %>">
     <div class="container">
         <div class="footer-brand">
-            <a href="/" class="footer-logo" aria-label="Lesli home">
+            <a href="/" class="footer-logo" aria-label="<%= t('navigation.home') %>">
                 <%= image_tag footer_logo, alt: "" %>
             </a>
             <p><%= footer[:tagline] %></p>
         </div>
 
-        <nav class="lesli-footer-navigation" aria-label="Footer navigation">
+        <nav class="lesli-footer-navigation" aria-label="<%= t('navigation.footer') %>">
             <ul>
-                <li><a href="/lesli/">Framework</a></li>
-                <li><a href="/engines/">Engines</a></li>
-                <li><a href="/gems/">Gems</a></li>
-                <li><a href="/tools/">Tools</a></li>
-                <li><a href="/notes/">Notes</a></li>
-                <li><a href="/engines/lesli/start/">Get started</a></li>
+                <li><a href="/lesli/"><%= t('navigation.framework') %></a></li>
+                <li><a href="/engines/"><%= t('navigation.engines') %></a></li>
+                <li><a href="/gems/"><%= t('navigation.gems') %></a></li>
+                <li><a href="/tools/"><%= t('navigation.tools') %></a></li>
+                <li><a href="/notes/"><%= t('navigation.notes') %></a></li>
+                <li><a href="/engines/lesli/start/"><%= t('navigation.start') %></a></li>
             </ul>
         </nav>
 
-        <ul class="footer-social" aria-label="Lesli on social media">
+        <ul class="footer-social" aria-label="<%= t('navigation.social') %>">
             <li>
-                <a href="https://github.com/LesliTech/Lesli" target="_blank" rel="noopener noreferrer" aria-label="Lesli on GitHub">
+                <a href="https://github.com/LesliTech/Lesli" target="_blank" rel="noopener noreferrer" aria-label="<%= t('navigation.github') %>">
                     <span class="ri-github-fill" aria-hidden="true"></span>
                 </a>
             </li>
             <li>
-                <a href="https://www.linkedin.com/company/leslitech/" target="_blank" rel="noopener noreferrer" aria-label="Lesli Technologies on LinkedIn">
+                <a href="https://www.linkedin.com/company/leslitech/" target="_blank" rel="noopener noreferrer" aria-label="<%= t('navigation.linkedin') %>">
                     <span class="ri-linkedin-fill" aria-hidden="true"></span>
                 </a>
             </li>
